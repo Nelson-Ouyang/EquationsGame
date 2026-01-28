@@ -114,7 +114,6 @@ function trackTime() {
     updateTimerDisplay(remaining);
 
     if (remaining <= 0) {
-      clearInterval(time);
       endGame();
     }
   }, 1000);
@@ -124,7 +123,10 @@ function updateTimerDisplay(remaining) {
   const timerDisplay = document.querySelector("#timer");
   timerDisplay.textContent = `Time remaining: ${remaining} seconds`;
 }
+
 function endGame() {
+  timerRunning = false;
+  clearInterval(time);
   //clear and stop everything
 }
 
@@ -147,7 +149,45 @@ function applyEquation(number, equation) {
     return number;
   }
 }
-
-function displayEquations(equation) {
-  const equationDisplay = document.querySelector("#equation");
+function displayValue(value) {
+  const valueDisplay = document.querySelector("#value");
+  valueDisplay.textContent = `Current Value: ${value}`; //value is a placeholder for currentvalue
 }
+
+function displayEquations(equations) {
+  const equationDisplay = document.querySelector("#equation");
+  equationDisplay.innerHTML = "";
+
+  const eq1 = equations[Math.floor(Math.random() * equations.length)];
+  const eq2 = equations[Math.floor(Math.random() * equations.length)];
+  const eq3 = equations[Math.floor(Math.random() * equations.length)];
+
+  equationDisplay.insertAdjacentHTML(
+    "beforeend",
+    `<button class="eq-btn" id="${eq1.id}">
+        ${eq1.op} ${eq1.value}
+      </button>
+      <button class="eq-btn" id="${eq2.id}">
+        ${eq2.op} ${eq2.value}
+      </button>
+      <button class="eq-btn" id="${eq3.id}">
+        ${eq3.op} ${eq3.value}
+      </button>
+    `,
+  );
+  const buttons = equationDisplay.querySelectorAll(".eq-btn");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.id);
+      const chosenEq = equations.find((eq) => eq.id === id);
+      currentValue = applyEquation(currentValue, chosenEq);
+      displayValue(currentValue);
+      displayEquations(equations);
+    });
+  });
+}
+
+let currentValue = randomNumber();
+displayValue(currentValue);
+displayEquations(equations);
+trackTime();
