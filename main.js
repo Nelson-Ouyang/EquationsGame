@@ -92,7 +92,7 @@ let timerRunning = false;
 let time = null;
 
 function trackTime() {
-  if (timerRunning) return; //just in case if timer is already running we return out f function
+  if (timerRunning) return;
   timerRunning = true;
 
   let remaining = 30;
@@ -119,11 +119,10 @@ function endGame(currentValue) {
   const container = document.querySelector("#container");
   container.innerHTML = "";
   container.innerHTML = `Current Value: ${currentValue}`;
-  //clear and stop everything
 }
 
 function randomNumber() {
-  return Math.floor(Math.random() * 49) + 2; // 2–50
+  return Math.floor(Math.random() * 49) + 2;
 }
 
 function applyEquation(number, equation) {
@@ -142,7 +141,7 @@ function applyEquation(number, equation) {
 }
 function displayValue(value) {
   const valueDisplay = document.querySelector("#value");
-  valueDisplay.textContent = `Current Value: ${value}`; //value is a placeholder for currentvalue
+  valueDisplay.textContent = `Current Value: ${value}`;
 }
 
 function displayEquations(equations) {
@@ -178,7 +177,7 @@ function displayEquations(equations) {
   });
 }
 
-let currentValue = randomNumber(); //INITIATE random num FIRST
+let currentValue = randomNumber();
 displayValue(currentValue);
 displayEquations(equations);
 trackTime();
