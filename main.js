@@ -90,12 +90,12 @@ equations = [
 
 let timerRunning = false;
 let time = null;
+let buttonclicks = 0;
 
 function trackTime() {
-  if (timerRunning) return;
   timerRunning = true;
 
-  let remaining = 30;
+  let remaining = 20;
 
   time = setInterval(() => {
     remaining--;
@@ -168,6 +168,7 @@ function displayEquations(equations) {
   const buttons = equationDisplay.querySelectorAll(".eq-btn");
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      buttonclicks += 1;
       const id = Number(btn.id);
       const chosenEq = equations.find((eq) => eq.id === id);
       currentValue = applyEquation(currentValue, chosenEq);
@@ -175,6 +176,9 @@ function displayEquations(equations) {
       displayEquations(equations);
     });
   });
+  if (buttonclicks > 20) {
+    endGame(currentValue);
+  }
 }
 
 let currentValue = randomNumber();
